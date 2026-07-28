@@ -1,0 +1,21 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+app.db
+
+# Node dependencies and build folders
+node_modules/
+dist/
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE configurations and temporary files
+.vscode/
+.gemini/
+.idea/
+*.log
