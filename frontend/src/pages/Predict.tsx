@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 interface WordWeight {
-  word: str;
+  word: string;
   weight: number;
 }
 
