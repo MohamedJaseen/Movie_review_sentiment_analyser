@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Layout } from '../components/Layout';
+import { API_URL } from '../config';
 import { Search, Filter, Download, History, Star } from 'lucide-react';
 
 interface PredictionRow {
@@ -28,7 +29,7 @@ export const UserDashboard: React.FC = () => {
       if (!token) return;
       setLoading(true);
       try {
-        let url = `http://127.0.0.1:8000/api/predictions/history?limit=100`;
+        let url = `${API_URL}/api/predictions/history?limit=100`;
         if (search) url += `&search=${encodeURIComponent(search)}`;
         if (sentiment) url += `&sentiment=${sentiment}`;
         if (rating) url += `&rating=${rating}`;
@@ -56,7 +57,7 @@ export const UserDashboard: React.FC = () => {
   const handleExport = async (format: 'csv' | 'excel' | 'pdf') => {
     if (!token) return;
     try {
-      let url = `http://127.0.0.1:8000/api/predictions/export?format=${format}`;
+      let url = `${API_URL}/api/predictions/export?format=${format}`;
       if (search) url += `&search=${encodeURIComponent(search)}`;
       if (sentiment) url += `&sentiment=${sentiment}`;
       if (rating) url += `&rating=${rating}`;

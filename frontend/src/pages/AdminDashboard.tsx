@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Layout } from '../components/Layout';
+import { API_URL } from '../config';
 import { 
   LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, 
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
@@ -66,7 +67,7 @@ export const AdminDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'analytics' | 'users' | 'feedback'>('analytics');
   const [loading, setLoading] = useState<boolean>(true);
 
-  const API_URL = 'http://127.0.0.1:8000';
+
 
   const fetchData = async () => {
     if (!token) return;

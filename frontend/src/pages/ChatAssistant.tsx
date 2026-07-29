@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Layout } from '../components/Layout';
+import { API_URL } from '../config';
 import { MessageSquare, Send, Sparkles, AlertTriangle } from 'lucide-react';
 
 interface ChatMessage {
@@ -38,7 +39,7 @@ export const ChatAssistant: React.FC = () => {
     setError(null);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/assistant/query', {
+      const res = await fetch(`${API_URL}/api/assistant/query`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
@@ -138,3 +138,5 @@ class DashboardOverviewOut(BaseModel):
     model_accuracy: float
     recent_predictions: List[PredictionOut]
     recent_activities: List[Dict[str, Any]]
+
+    model_config = ConfigDict(protected_namespaces=())

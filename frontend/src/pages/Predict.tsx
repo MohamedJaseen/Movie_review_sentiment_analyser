@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Layout } from '../components/Layout';
+import { API_URL } from '../config';
 import { 
   Check, 
   X, 
@@ -66,7 +67,7 @@ export const Predict: React.FC = () => {
     setShowFeedbackForm(false);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/predictions/predict', {
+      const res = await fetch(`${API_URL}/api/predictions/predict`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -94,7 +95,7 @@ export const Predict: React.FC = () => {
     if (isCorrect) {
       // Direct submit feedback correct
       try {
-        const res = await fetch('http://127.0.0.1:8000/api/feedback/', {
+        const res = await fetch(`${API_URL}/api/feedback/`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -123,7 +124,7 @@ export const Predict: React.FC = () => {
     if (!result) return;
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/feedback/', {
+      const res = await fetch(`${API_URL}/api/feedback/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

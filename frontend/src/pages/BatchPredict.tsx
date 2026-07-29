@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Layout } from '../components/Layout';
+import { API_URL } from '../config';
 import { 
   Upload, 
   FileText, 
@@ -61,7 +62,7 @@ export const BatchPredict: React.FC = () => {
     formData.append('file', file);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/predictions/batch', {
+      const res = await fetch(`${API_URL}/api/predictions/batch`, {
         method: 'POST',
         headers: {
           Authorization: token ? `Bearer ${token}` : '',
@@ -86,7 +87,7 @@ export const BatchPredict: React.FC = () => {
   const handleExport = async (format: 'csv' | 'excel' | 'pdf') => {
     if (!token) return;
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/predictions/export?format=${format}`, {
+      const res = await fetch(`${API_URL}/api/predictions/export?format=${format}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
